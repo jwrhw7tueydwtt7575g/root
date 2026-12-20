@@ -44,5 +44,9 @@ If for example `std::vector` of such class is also used in the TTree as well, it
 #pragma link C++ class std::vector<myFancyClass>+;
 ```
 
+## Schema evolution
+
+[Read three versions of a detector event](schemaEvolution/README.md) with versioned I/O rules for a base class, a derived class and a collection of hits.
+
 # Links: 
 * ROOT documentation: https://root.cern/manual/io_custom_classes/
