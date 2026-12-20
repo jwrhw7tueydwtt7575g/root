@@ -38,6 +38,7 @@
 #include <cstring>
 #include <numeric>
 #include <limits>
+#include <stdexcept>
 #include <iomanip>
 
 #include "HFitInterface.h"
@@ -210,6 +211,35 @@ TGraph::TGraph(Int_t n, const Double_t *x, const Double_t *y)
    n = fNpoints * sizeof(Double_t);
    memcpy(fX, x, n);
    memcpy(fY, y, n);
+}
+
+namespace {
+Int_t CheckedPointCount(std::size_t nx, std::size_t ny)
+{
+   if (nx != ny)
+      throw std::invalid_argument("TGraph: coordinate sizes differ");
+   // The array constructor stores the byte count in an Int_t.
+   if (nx > std::numeric_limits<Int_t>::max() / sizeof(Double_t))
+      throw std::length_error("TGraph: too many points");
+   return static_cast<Int_t>(nx);
+}
+} // namespace
+
+////////////////////////////////////////////////////////////////////////////////
+/// Construct a graph by copying two equally sized coordinate sequences.
+/// Throws std::invalid_argument if the sizes differ.
+
+TGraph::TGraph(std::span<const Double_t> x, std::span<const Double_t> y)
+   : TGraph(CheckedPointCount(x.size(), y.size()), x.data(), y.data())
+{
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/// Construct a graph from two equally sized lists, e.g. `TGraph({1., 2.}, {3., 4.})`.
+
+TGraph::TGraph(std::initializer_list<Double_t> x, std::initializer_list<Double_t> y)
+   : TGraph(std::span<const Double_t>{x.begin(), x.size()}, std::span<const Double_t>{y.begin(), y.size()})
+{
 }
 
 ////////////////////////////////////////////////////////////////////////////////

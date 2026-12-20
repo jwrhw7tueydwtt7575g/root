@@ -13,6 +13,7 @@ set(test_hist_sources
   test_TF123_Moments.cxx
   test_TGraphErrors_polFit.cxx
   test_TGraph_SaveAs.cxx
+  test_TGraph_coordinates.cxx
   test_TGraph_sorting.cxx
   test_TH1.cxx
   test_TH1_FindFirstBinAbove.cxx

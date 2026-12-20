@@ -28,6 +28,9 @@
 #include "TVectorFfwd.h"
 #include "TVectorDfwd.h"
 #include "TFitResultPtr.h"
+#include "ROOT/span.hxx"
+
+#include <initializer_list>
 
 class TBrowser;
 class TAxis;
@@ -85,6 +88,8 @@ public:
    TGraph(Int_t n, const Float_t *x, const Float_t *y);
    TGraph(Int_t n, const Double_t *x, const Double_t *y);
    TGraph(Int_t n, const Double_t *y, Double_t start=0., Double_t step=1.);
+   TGraph(std::span<const Double_t> x, std::span<const Double_t> y);
+   TGraph(std::initializer_list<Double_t> x, std::initializer_list<Double_t> y);
    TGraph(const TGraph &gr);
    TGraph& operator=(const TGraph&);
    TGraph(const TVectorF &vx, const TVectorF &vy);
