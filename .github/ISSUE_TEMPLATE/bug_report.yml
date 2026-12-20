@@ -54,6 +54,16 @@ body:
     validations:
       required: true
   - type: textarea
+    id: stack-trace
+    attributes:
+      label: Stack trace
+      description: |
+        If ROOT crashed, paste the full stack trace from the terminal.
+        Remove any sensitive information before submitting.
+      render: text
+    validations:
+      required: false
+  - type: textarea
     id: additional-context
     attributes:
       label: Additional context
