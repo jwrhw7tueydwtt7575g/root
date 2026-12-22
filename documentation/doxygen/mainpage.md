@@ -9,6 +9,7 @@ to Reference Guides for all %ROOT versions.
 
 ### Manuals
 
+- \ref cmake_options lists the switches for configuring a %ROOT build.
 - The [Manual](https://root.cern/manual/) provides a more in depth explanation of
   concepts and functionality available in the %ROOT system. It is closely linked to the
   Reference Guide.

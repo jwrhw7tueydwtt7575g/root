@@ -43,7 +43,7 @@ preview: export DOXYGEN_OUTPUT_DIRECTORY := /tmp/doxygen_preview
 preview: export DOXYGEN_NUM_THREADS := 0
 preview: export DOXYGEN_HAVE_DOT := NO
 preview: export DOXYGEN_INPUT_FILTER :=
-preview: htmlfooter
+preview: htmlfooter cmake-options
 	echo "INPUT = ./mainpage.md ../.." > Doxyfile_INPUT
 	doxygen Doxyfile
 	rm -f Doxyfile_INPUT
@@ -74,7 +74,12 @@ pyzdoc:
 htmlfooter:
 	./makehtmlfooter.sh > htmlfooter.html
 
-doxygen: filter pyzdoc htmlfooter
+.PHONY: cmake-options
+cmake-options:
+	mkdir -p "$(DOXYGEN_OUTPUT_DIRECTORY)"
+	$(Python3_EXECUTABLE) cmake_options.py > "$(DOXYGEN_OUTPUT_DIRECTORY)/cmake_options.md"
+
+doxygen: filter pyzdoc htmlfooter cmake-options
 	rm -f tutorialWorklist_py tutorialWorklist_root
 	$(call MkDir,$(DOXYGEN_OUTPUT_DIRECTORY))
 	$(call MkDir,$(DOXYGEN_EXAMPLE_PATH))
